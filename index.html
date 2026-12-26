@@ -3,492 +3,701 @@
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#030b18">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071126">
 <title>SNEHIT AI</title>
+<link rel="manifest" href="manifest.json">
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #030b18;
-  color: #d9f7ff;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
+:root{
+ --bg:#050b19;--panel:#0b1730;--panel2:#101f3d;
+ --blue:#398cff;--cyan:#51d5ff;--text:#eef5ff;
+ --muted:#8da2c4;--border:#1d3457;
 }
-
-header {
-  text-align: center;
-  padding: 22px 10px;
-  border-bottom: 1px solid #123c55;
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;height:100dvh;overflow:hidden
 }
-
-header h1 {
-  color: #00d9ff;
-  letter-spacing: 5px;
-  margin: 5px;
-  text-shadow: 0 0 15px #00bfff;
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;color:inherit}
+.layout{display:flex;height:100%;width:100%}
+.sidebar{
+ width:260px;background:#071126;border-right:1px solid var(--border);
+ display:flex;flex-direction:column;padding:18px;gap:12px;
+ flex-shrink:0;z-index:5
 }
-
-header p {
-  color: #75aabd;
-  font-size: 11px;
-  letter-spacing: 3px;
+.brand{padding:12px 5px 20px}
+.brand h2{margin:0;font-size:25px;letter-spacing:2px}
+.brand p{color:var(--cyan);margin:7px 0;font-size:13px}
+.navbtn{
+ border:1px solid transparent;background:transparent;
+ padding:13px;border-radius:12px;text-align:left;color:#c4d4ed;
+ width:100%
 }
-
-.status {
-  color: #00e5a0;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 15px;
+.navbtn:hover,.navbtn.active{background:var(--panel2);border-color:var(--border)}
+.sidebottom{margin-top:auto}
+.status{font-size:12px;color:#67e6ad;padding:10px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+ height:65px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 22px;gap:10px;background:#071126
 }
-
-.core {
-  width: 155px;
-  height: 155px;
-  margin: 30px auto 15px;
-  border: 2px solid #00d9ff;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 45px;
-  color: #00d9ff;
-  box-shadow: 0 0 20px #007caa,
-              inset 0 0 25px #005477;
-  animation: pulse 3s infinite;
+.topbar h3{margin:0;font-size:16px}
+.topright{display:flex;gap:8px}
+.smallbtn{
+ background:var(--panel2);border:1px solid var(--border);
+ padding:9px 13px;border-radius:10px
 }
-
-@keyframes pulse {
-  50% {
-    box-shadow: 0 0 35px #00d9ff,
-                inset 0 0 35px #006c99;
-  }
+.content{flex:1;overflow-y:auto;padding:24px}
+.welcome{max-width:900px;margin:25px auto 35px}
+.welcome h1{font-size:clamp(30px,5vw,48px);margin:0 0 10px}
+.gradient{
+ background:linear-gradient(90deg,#fff,#55caff);
+ color:transparent;background-clip:text
 }
-
-.panel {
-  margin: 18px auto;
-  width: 92%;
-  max-width: 600px;
-  background: #071626;
-  border: 1px solid #16445b;
-  border-radius: 12px;
-  padding: 15px;
+.welcome p{color:var(--muted);line-height:1.6}
+.orb{
+ width:75px;height:75px;border-radius:50%;margin:25px 0;
+ background:radial-gradient(circle at 35% 30%,#b8f4ff,#268cff 40%,#10275a 75%);
+ box-shadow:0 0 40px #268cff66
 }
-
-.panel h3 {
-  color: #00d9ff;
-  margin-top: 0;
-  font-size: 14px;
-  letter-spacing: 2px;
+.grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;margin-top:25px
 }
-
-#chat {
-  height: 230px;
-  overflow-y: auto;
-  padding: 8px;
-  background: #030d19;
-  border-radius: 8px;
-  font-size: 14px;
-  line-height: 1.6;
+.feature{
+ text-align:left;background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:17px;min-height:95px
 }
-
-.message {
-  margin: 9px 0;
-  padding: 9px;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
+.feature strong{display:block;margin-bottom:7px}
+.feature span{font-size:12px;color:var(--muted)}
+.messages{max-width:900px;margin:auto}
+.msg{
+ display:flex;gap:12px;margin:18px 0;align-items:flex-start
 }
-
-.user {
-  background: #10364b;
-  color: #bdefff;
+.avatar{
+ width:34px;height:34px;flex-shrink:0;border-radius:12px;
+ display:grid;place-items:center;background:#15366b
 }
-
-.bot {
-  background: #10251f;
-  color: #aaffd5;
+.bubble{
+ max-width:85%;padding:14px 17px;border-radius:15px;
+ background:var(--panel);border:1px solid var(--border);
+ white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6
 }
-
-input {
-  width: 100%;
-  padding: 13px;
-  margin-top: 10px;
-  border-radius: 8px;
-  border: 1px solid #176080;
-  background: #030d19;
-  color: white;
-  font-size: 15px;
+.user{flex-direction:row-reverse}
+.user .bubble{background:#123c79;border-color:#2866ba}
+.sources{margin-top:10px;display:flex;flex-wrap:wrap;gap:7px}
+.sources a{color:var(--cyan);font-size:12px}
+.composer-wrap{
+ padding:12px 20px 8px;border-top:1px solid var(--border);
+ background:#071126
 }
-
-button {
-  padding: 12px 17px;
-  margin: 5px 3px;
-  border: 1px solid #00bde8;
-  border-radius: 8px;
-  background: #06334a;
-  color: #00d9ff;
-  font-size: 13px;
+.composer{
+ max-width:900px;margin:auto;display:flex;gap:9px;
+ align-items:center;background:var(--panel);
+ border:1px solid #244879;border-radius:18px;padding:8px
 }
-
-button:active {
-  background: #08708e;
+#prompt{
+ flex:1;min-width:0;resize:none;max-height:120px;
+ border:0;outline:0;background:transparent;color:white;
+ padding:10px;font-size:16px
 }
-
-.buttons {
-  text-align: center;
-  margin-top: 10px;
+.action{
+ width:43px;height:43px;border-radius:13px;
+ border:1px solid var(--border);background:var(--panel2)
 }
-
-.small {
-  color: #789cac;
-  font-size: 11px;
-  text-align: center;
+.send{background:var(--blue);border-color:var(--blue)}
+.hint{text-align:center;color:var(--muted);font-size:11px;padding:8px}
+.overlay{
+ display:none;position:fixed;inset:0;background:#0009;z-index:10
 }
-
-#memoryList {
-  font-size: 13px;
-  color: #bdefff;
-  overflow-wrap: anywhere;
+.overlay.show{display:block}
+.drawer{
+ position:absolute;left:0;top:0;bottom:0;width:min(300px,85vw);
+ background:#071126;padding:18px;overflow:auto
 }
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #547487;
-  font-size: 11px;
+.dialog{
+ width:min(500px,94vw);max-height:88dvh;overflow:auto;
+ border:1px solid var(--border);border-radius:18px;
+ background:#0b1730;color:var(--text);padding:22px
+}
+.dialog::backdrop{background:#000b}
+.dialog h2{margin-top:0}
+.field{display:block;margin:15px 0;color:#cbd9ee;font-size:14px}
+.field input,.field textarea,.field select{
+ display:block;width:100%;margin-top:7px;padding:12px;
+ border:1px solid var(--border);border-radius:10px;
+ background:#071126;color:white
+}
+.primary{
+ background:var(--blue);border:0;border-radius:10px;
+ padding:12px 17px;color:white
+}
+.danger{background:#58232d}
+.history-item{
+ display:block;width:100%;text-align:left;padding:12px;
+ margin:7px 0;border:1px solid var(--border);
+ background:var(--panel);border-radius:10px
+}
+@media(max-width:700px){
+ .sidebar{display:none}
+ .content{padding:14px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .feature{padding:13px}
+ .topbar{padding:0 12px}
+ .composer-wrap{padding:8px}
+ .welcome{margin-top:20px}
 }
 </style>
 </head>
 
 <body>
+<div class="layout">
 
-<header>
-  <h1>SNEHIT AI</h1>
-  <p>YOUR INTELLIGENT COMPANION</p>
-</header>
+<aside class="sidebar">
+ <div class="brand">
+  <h2>🪶 SNEHIT</h2>
+  <p>तुझा सारथी · Personal AI</p>
+ </div>
 
-<div class="status" id="status">
-  ● SYSTEM ONLINE
+ <button class="navbtn active" id="newChat">＋ New Chat</button>
+ <button class="navbtn" id="historyBtn">◷ Chat History</button>
+ <button class="navbtn" data-prompt="मला हे सोप्या भाषेत समजावून सांग: ">▤ Knowledge</button>
+ <button class="navbtn" data-prompt="research: ">⌕ Research</button>
+ <button class="navbtn" data-prompt="map: ">⌖ Maps & Travel</button>
+ <button class="navbtn" id="memoryBtn">◈ Memory</button>
+ <button class="navbtn" id="settingsBtn">⚙ Settings</button>
+
+ <div class="sidebottom">
+  <div class="status" id="status">● Connecting...</div>
+  <button class="navbtn" id="backupBtn">↓ Backup</button>
+  <button class="navbtn" id="restoreBtn">↑ Restore</button>
+  <button class="navbtn" id="aboutBtn">ⓘ About SNEHIT</button>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+   <button class="smallbtn" id="menuBtn">☰</button>
+   <h3>SNEHIT AI <span style="color:#51d5ff">●</span></h3>
+  </div>
+  <div class="topright">
+   <button class="smallbtn" id="themeBtn">◐</button>
+   <button class="smallbtn" id="topSettings">⚙</button>
+  </div>
+ </header>
+
+ <section class="content" id="content">
+  <div class="welcome" id="welcome">
+   <div class="orb"></div>
+   <p style="color:#51d5ff">YOUR PERSONAL INTELLIGENT ASSISTANT</p>
+   <h1>नमस्कार <span class="gradient">अपूर्व!</span></h1>
+   <p>मी SNEHIT. तुझा वैयक्तिक AI Assistant.
+   शिकण्यासाठी, विचार करण्यासाठी आणि नवीन गोष्टी समजून घेण्यासाठी मी तयार आहे.</p>
+
+   <div class="grid">
+    <button class="feature" data-prompt="माझ्या JEE तयारीसाठी मार्गदर्शन कर.">
+     <strong>✦ JEE Preparation</strong><span>Study and planning</span>
+    </button>
+    <button class="feature" data-prompt="ही concept सोप्या भाषेत शिकव: ">
+     <strong>▤ Study Help</strong><span>Learn step by step</span>
+    </button>
+    <button class="feature" data-prompt="research: ">
+     <strong>⌕ Research</strong><span>Explore information</span>
+    </button>
+    <button class="feature" data-prompt="map: ">
+     <strong>⌖ Maps & Travel</strong><span>Places and routes</span>
+    </button>
+    <button class="feature" data-prompt="हे उदाहरण step by step सोडव: ">
+     <strong>∑ Science & Maths</strong><span>Understand concepts</span>
+    </button>
+    <button class="feature" data-prompt="मला आजसाठी एक practical motivation message दे.">
+     <strong>◇ Motivation</strong><span>Focus on your work</span>
+    </button>
+   </div>
+  </div>
+
+  <div class="messages" id="messages"></div>
+ </section>
+
+ <footer class="composer-wrap">
+  <div class="composer">
+   <button class="action" id="micBtn" title="Voice input">🎙</button>
+   <textarea id="prompt" rows="1" placeholder="SNEHIT ला काहीही विचार..."></textarea>
+   <button class="action" id="sendBtn" title="Send">➤</button>
+  </div>
+  <div class="hint">SNEHIT AI can make mistakes. Important information verify कर.</div>
+ </footer>
+</main>
 </div>
 
-<div class="core" id="core">S</div>
-
-<div class="small">
-  PERSONAL AI ASSISTANT
+<div class="overlay" id="overlay">
+ <div class="drawer">
+  <button class="smallbtn" id="closeMenu">✕ Close</button>
+  <h2>SNEHIT</h2>
+  <button class="navbtn" id="drawerNew">＋ New Chat</button>
+  <button class="navbtn" id="drawerHistory">◷ Chat History</button>
+  <button class="navbtn" id="drawerMemory">◈ Memory</button>
+  <button class="navbtn" id="drawerSettings">⚙ Settings</button>
+ </div>
 </div>
 
-<section class="panel">
-  <h3>CONVERSATION</h3>
+<dialog class="dialog" id="settingsDialog">
+ <h2>⚙ SNEHIT Settings</h2>
+ <label class="field">उत्तराची भाषा
+  <select id="language">
+   <option>मराठी</option><option>English</option><option>हिंदी</option>
+  </select>
+ </label>
+ <label class="field">उत्तराची लांबी
+  <select id="length">
+   <option>थोडक्यात</option><option>मध्यम</option><option>सविस्तर</option>
+  </select>
+ </label>
+ <label class="field">तुझ्याबद्दलची माहिती / Instructions
+  <textarea id="about" rows="3" placeholder="उदा. मला सोप्या मराठीत समजावून सांग."></textarea>
+ </label>
+ <label class="field">
+  <input type="checkbox" id="voiceEnabled" checked> उत्तर आवाजात वाच
+ </label>
+ <label class="field">Voice Speed
+  <input type="range" id="voiceRate" min="0.7" max="1.4" step="0.1" value="0.9">
+ </label>
+ <button class="primary" id="saveSettings">Save Settings</button>
+ <button class="smallbtn" id="closeSettings">Close</button>
+</dialog>
 
-  <div id="chat">
-    <div class="message bot">
-      नमस्कार! मी स्नेहित आहे.
-      आज मी तुझी काय मदत करू?
-    </div>
-  </div>
+<dialog class="dialog" id="memoryDialog">
+ <h2>◈ SNEHIT Memory</h2>
+ <p style="color:#8da2c4;font-size:13px">
+ येथे जतन केलेली माहिती प्रत्येक AI प्रश्नासोबत वापरली जाऊ शकते.
+ Password, OTP किंवा अत्यंत खाजगी माहिती साठवू नकोस.
+ </p>
+ <textarea id="memoryText" rows="9" style="width:100%;background:#071126;color:white;border:1px solid #244879;padding:12px;border-radius:10px"></textarea>
+ <p><button class="primary" id="saveMemory">Save Memory</button>
+ <button class="smallbtn" id="closeMemory">Close</button></p>
+</dialog>
 
-  <input
-    id="message"
-    placeholder="इथे तुझा प्रश्न लिही..."
-    autocomplete="off"
-  >
-
-  <div class="buttons">
-    <button onclick="sendMessage()">SEND</button>
-    <button onclick="startVoice()">🎙 VOICE</button>
-    <button onclick="stopVoice()">STOP</button>
-  </div>
-</section>
-
-<section class="panel">
-  <h3>PERSONAL MEMORY</h3>
-
-  <p class="small">
-    तू स्पष्टपणे सांगितलेली माहिती या डिव्हाइसमध्ये जतन होईल.
-  </p>
-
-  <div id="memoryList">
-    Memory system ready.
-  </div>
-
-  <div class="buttons">
-    <button onclick="showMemory()">VIEW MEMORY</button>
-    <button onclick="clearMemory()">CLEAR MEMORY</button>
-  </div>
-</section>
-
-<section class="panel">
-  <h3>SYSTEM INFORMATION</h3>
-  <p id="systemInfo">SNEHIT CORE: READY</p>
-  <p class="small">Local commands and device memory</p>
-</section>
-
-<footer>
-  SNEHIT AI · PERSONAL ASSISTANT
-</footer>
+<input type="file" id="restoreFile" hidden accept=".json">
 
 <script>
-const chat = document.getElementById("chat");
-const input = document.getElementById("message");
-const statusText = document.getElementById("status");
-const core = document.getElementById("core");
+"use strict";
 
-let recognition = null;
+/* SNEHIT CONFIGURATION */
+const WORKER_URL =
+"https://snehit-ai-brain.jkddappurva2010.workers.dev/";
 
-function addMessage(text, type) {
-  const div = document.createElement("div");
-  div.className = "message " + type;
-  div.textContent = text;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
+const $ = id => document.getElementById(id);
+
+const DEFAULTS = {
+ language:"मराठी",
+ length:"मध्यम",
+ about:"",
+ voice:true,
+ rate:0.9
+};
+
+function read(key, fallback){
+ try{
+  const v=localStorage.getItem("SNEHIT_"+key);
+  return v===null ? fallback : JSON.parse(v);
+ }catch{return fallback;}
+}
+function write(key,value){
+ localStorage.setItem("SNEHIT_"+key,JSON.stringify(value));
 }
 
-function speak(text) {
-  if (!("speechSynthesis" in window)) return;
+let prefs={...DEFAULTS,...read("prefs",{})};
+let memory=read("memory",[]);
+let chat=read("chat",[]);
+let sessions=read("sessions",[]);
+let busy=false;
 
-  speechSynthesis.cancel();
-
-  const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = "mr-IN";
-  speech.rate = 0.95;
-
-  speechSynthesis.speak(speech);
+function status(text,color="#67e6ad"){
+ $("status").textContent="● "+text;
+ $("status").style.color=color;
 }
 
-function reply(text) {
-  addMessage(text, "bot");
-  speak(text);
+function scrollBottom(){
+ $("content").scrollTop=$("content").scrollHeight;
 }
 
-function getMemory() {
-  try {
-    return JSON.parse(
-      localStorage.getItem("snehit_memory") || "[]"
-    );
-  } catch {
-    return [];
-  }
+function showWelcome(){
+ $("welcome").style.display=chat.length ? "none":"block";
 }
 
-function saveMemory(value) {
-  const memories = getMemory();
-  memories.push(value);
-
-  localStorage.setItem(
-    "snehit_memory",
-    JSON.stringify(memories)
-  );
+function safeLink(url){
+ try{
+  const u=new URL(url);
+  return ["https:","http:"].includes(u.protocol);
+ }catch{return false;}
 }
 
-function showMemory() {
-  const memories = getMemory();
-  const area = document.getElementById("memoryList");
+function renderMessage(m){
+ const row=document.createElement("div");
+ row.className="msg"+(m.role==="user"?" user":"");
 
-  if (!memories.length) {
-    area.textContent = "अजून कोणतीही आठवण जतन केलेली नाही.";
-    return;
-  }
+ const avatar=document.createElement("div");
+ avatar.className="avatar";
+ avatar.textContent=m.role==="user"?"A":"🪶";
 
-  area.textContent = memories
-    .map((item, index) => (index + 1) + ". " + item)
-    .join("\n");
-  area.style.whiteSpace = "pre-line";
+ const bubble=document.createElement("div");
+ bubble.className="bubble";
+ bubble.textContent=m.text;
+
+ if(m.sources && Array.isArray(m.sources)){
+  const links=document.createElement("div");
+  links.className="sources";
+  m.sources.forEach(s=>{
+   if(!safeLink(s.url))return;
+   const a=document.createElement("a");
+   a.href=s.url;
+   a.target="_blank";
+   a.rel="noopener noreferrer";
+   a.textContent="↗ "+(s.title||"Source");
+   links.append(a);
+  });
+  bubble.append(links);
+ }
+
+ row.append(avatar,bubble);
+ $("messages").append(row);
 }
 
-function clearMemory() {
-  const confirmClear = confirm(
-    "तुला SNEHIT मधील सर्व जतन केलेल्या आठवणी पुसायच्या आहेत का?"
-  );
-
-  if (confirmClear) {
-    localStorage.removeItem("snehit_memory");
-    showMemory();
-    reply("ठीक आहे. जतन केलेल्या आठवणी पुसल्या आहेत.");
-  }
+function renderAll(){
+ $("messages").innerHTML="";
+ chat.forEach(renderMessage);
+ showWelcome();
+ scrollBottom();
 }
 
-function processMessage(text) {
-  const command = text.toLowerCase().trim();
-
-  if (!command) return;
-
-  addMessage(text, "user");
-
-  if (
-    command.startsWith("लक्षात ठेव") ||
-    command.startsWith("आठवण ठेव")
-  ) {
-    const memory = text
-      .replace(/^लक्षात ठेव/i, "")
-      .replace(/^आठवण ठेव/i, "")
-      .trim();
-
-    if (!memory) {
-      reply("काय लक्षात ठेवायचं आहे ते सांग.");
-      return;
-    }
-
-    saveMemory(memory);
-    reply("ठीक आहे. ही माहिती माझ्या Memory मध्ये जतन केली.");
-  }
-
-  else if (
-    command.includes("माझी आठवण") ||
-    command.includes("काय लक्षात आहे")
-  ) {
-    const memories = getMemory();
-
-    if (!memories.length) {
-      reply("माझ्या Memory मध्ये अजून माहिती नाही.");
-    } else {
-      reply("माझ्याकडे " + memories.length +
-        " आठवणी जतन आहेत. View Memory मध्ये पाहू शकतोस.");
-      showMemory();
-    }
-  }
-
-  else if (
-    command.includes("नमस्कार") ||
-    command.includes("हॅलो") ||
-    command.includes("hello")
-  ) {
-    reply("नमस्कार! मी स्नेहित. बोल, काय मदत करू?");
-  }
-
-  else if (
-    command.includes("वेळ") ||
-    command.includes("किती वाजले")
-  ) {
-    reply("आत्ता वेळ आहे " +
-      new Date().toLocaleTimeString("mr-IN"));
-  }
-
-  else if (
-    command.includes("तारीख") ||
-    command.includes("आज कोणता दिवस")
-  ) {
-    reply("आजची तारीख आहे " +
-      new Date().toLocaleDateString("mr-IN"));
-  }
-
-  else if (
-    command.includes("तुझं नाव") ||
-    command.includes("तुझे नाव")
-  ) {
-    reply("माझं नाव स्नेहित आहे. मी तुझा AI सहाय्यक आहे.");
-  }
-
-  else if (
-    command.includes("तू कोण") ||
-    command.includes("कोण आहेस")
-  ) {
-    reply("मी स्नेहित AI आहे. तुझा डिजिटल सहाय्यक.");
-  }
-
-  else if (
-    command.includes("गुगल उघड") ||
-    command.includes("google open")
-  ) {
-    reply("गुगल उघडत आहे.");
-    window.open("https://www.google.com", "_blank");
-  }
-
-  else if (
-    command.includes("यूट्यूब उघड") ||
-    command.includes("youtube open")
-  ) {
-    reply("यूट्यूब उघडत आहे.");
-    window.open("https://www.youtube.com", "_blank");
-  }
-
-  else if (
-    command.includes("थांब") ||
-    command.includes("बंद हो")
-  ) {
-    stopVoice();
-    reply("ठीक आहे. मी थांबतो.");
-  }
-
-  else {
-    reply(
-      "हा प्रश्न समजण्यासाठी मला अजून AI Brain जोडावा लागेल. सध्या माझ्याकडे Local Commands उपलब्ध आहेत."
-    );
-  }
+function addMessage(role,text,sources=[]){
+ const m={role,text:String(text),sources};
+ chat.push(m);
+ chat=chat.slice(-100);
+ write("chat",chat);
+ renderMessage(m);
+ showWelcome();
+ scrollBottom();
+ return m;
 }
 
-function sendMessage() {
-  const text = input.value.trim();
-
-  if (!text) return;
-
-  input.value = "";
-  processMessage(text);
+function speak(text){
+ if(!prefs.voice || !("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang=prefs.language==="English"?"en-IN":
+        prefs.language==="हिंदी"?"hi-IN":"mr-IN";
+ u.rate=Number(prefs.rate)||0.9;
+ speechSynthesis.speak(u);
 }
 
-input.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    sendMessage();
-  }
+function setPrompt(value){
+ $("prompt").value=value;
+ $("prompt").focus();
+}
+
+function saveSession(){
+ if(chat.length){
+  sessions.push({
+   title:chat.find(m=>m.role==="user")?.text.slice(0,45)||"New Chat",
+   messages:chat,
+   date:new Date().toISOString()
+  });
+  sessions=sessions.slice(-30);
+  write("sessions",sessions);
+ }
+}
+
+function newChat(){
+ if(chat.length)saveSession();
+ chat=[];
+ write("chat",chat);
+ renderAll();
+ $("prompt").focus();
+}
+
+async function ask(){
+ if(busy)return;
+ const input=$("prompt");
+ const message=input.value.trim();
+ if(!message)return;
+
+ if(/\b(otp|password|passcode)\b/i.test(message)){
+  addMessage("assistant","कृपया Password किंवा OTP इथे पाठवू नकोस.");
+  input.value="";
+  return;
+ }
+
+ input.value="";
+ addMessage("user",message);
+
+ // Local Google Maps search command
+ const mapMatch=message.match(/^map:\s*(.+)/i);
+ if(mapMatch){
+  const url="https://www.google.com/maps/search/?api=1&query="+
+    encodeURIComponent(mapMatch[1]);
+  addMessage("assistant","Google Maps वर शोधण्यासाठी खालील Link उघड.",
+   [{url,title:"Google Maps"}]);
+  return;
+ }
+
+ // Local focus timer
+ const focusMatch=message.match(/^focus\s+(\d{1,3})$/i);
+ if(focusMatch){
+  const minutes=Math.min(Number(focusMatch[1]),180);
+  addMessage("assistant",minutes+" मिनिटांचा Focus Session सुरू झाला.");
+  setTimeout(()=>{
+   addMessage("assistant","Focus Session पूर्ण. आता छोटा Break घे.");
+   speak("Focus session पूर्ण झाला.");
+  },minutes*60000);
+  return;
+ }
+
+ busy=true;
+ $("sendBtn").textContent="…";
+ status("Thinking...","#ffd35c");
+
+ const typing=addMessage("assistant","SNEHIT विचार करत आहे...");
+
+ try{
+  const history=chat
+   .filter(m=>m!==typing)
+   .slice(-12)
+   .map(m=>({role:m.role,text:m.text}));
+
+  const response=await fetch(WORKER_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    message,
+    history,
+    memory:memory.slice(-30),
+    preferences:prefs,
+    research:/^research:/i.test(message)
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok)throw new Error(data.reply||"Server error "+response.status);
+  if(!data.reply)throw new Error("AI कडून उत्तर मिळाले नाही.");
+
+  typing.text=data.reply;
+  typing.sources=data.sources||[];
+  write("chat",chat);
+  renderAll();
+  speak(data.reply);
+
+  status("Online");
+ }catch(error){
+  typing.text="माफ कर, सध्या Connection मध्ये अडचण आहे.\n\n"+error.message;
+  write("chat",chat);
+  renderAll();
+  status("Connection Error","#ff7474");
+ }finally{
+  busy=false;
+  $("sendBtn").textContent="➤";
+ }
+}
+
+function openHistory(){
+ const box=document.createElement("div");
+ box.style.padding="12px";
+
+ const title=document.createElement("h3");
+ title.textContent="Chat History";
+ box.append(title);
+
+ if(!sessions.length){
+  const p=document.createElement("p");
+  p.textContent="अजून जुने Chats नाहीत.";
+  box.append(p);
+ }
+
+ [...sessions].reverse().forEach((s,index)=>{
+  const b=document.createElement("button");
+  b.className="history-item";
+  b.textContent=s.title+" · "+new Date(s.date).toLocaleDateString();
+  b.onclick=()=>{
+   if(chat.length)saveSession();
+   const realIndex=sessions.length-1-index;
+   chat=sessions[realIndex].messages;
+   write("chat",chat);
+   renderAll();
+   box.remove();
+  };
+  box.append(b);
+ });
+
+ const close=document.createElement("button");
+ close.className="smallbtn";
+ close.textContent="Close";
+ close.onclick=()=>box.remove();
+ box.append(close);
+ $("messages").prepend(box);
+ $("welcome").style.display="none";
+}
+
+function openSettings(){
+ $("language").value=prefs.language;
+ $("length").value=prefs.length;
+ $("about").value=prefs.about;
+ $("voiceEnabled").checked=prefs.voice;
+ $("voiceRate").value=prefs.rate;
+ $("settingsDialog").showModal();
+}
+
+function saveSettings(){
+ prefs={
+  language:$("language").value,
+  length:$("length").value,
+  about:$("about").value.trim(),
+  voice:$("voiceEnabled").checked,
+  rate:Number($("voiceRate").value)
+ };
+ write("prefs",prefs);
+ $("settingsDialog").close();
+}
+
+function openMemory(){
+ $("memoryText").value=memory.join("\n");
+ $("memoryDialog").showModal();
+}
+
+function saveMemory(){
+ memory=$("memoryText").value
+  .split("\n").map(x=>x.trim()).filter(Boolean).slice(-30);
+ write("memory",memory);
+ $("memoryDialog").close();
+}
+
+function backup(){
+ const data={
+  version:1,
+  chat,sessions,memory,prefs,
+  exportedAt:new Date().toISOString()
+ };
+ const blob=new Blob([JSON.stringify(data,null,2)],{
+  type:"application/json"
+ });
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="SNEHIT-Backup.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+$("restoreFile").onchange=async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ try{
+  const d=JSON.parse(await file.text());
+  if(!d || d.version!==1)throw new Error("Invalid backup");
+  if(!confirm("सध्याचा Data Backup मधील Data ने बदलायचा?"))return;
+
+  chat=Array.isArray(d.chat)?d.chat:[];
+  sessions=Array.isArray(d.sessions)?d.sessions:[];
+  memory=Array.isArray(d.memory)?d.memory:[];
+  prefs={...DEFAULTS,...(d.prefs||{})};
+
+  write("chat",chat);
+  write("sessions",sessions);
+  write("memory",memory);
+  write("prefs",prefs);
+  renderAll();
+  alert("Backup Restore झाला.");
+ }catch(err){alert("Backup वाचता आला नाही: "+err.message);}
+ e.target.value="";
+};
+
+function toggleTheme(){
+ const light=document.body.dataset.theme!=="light";
+ document.body.dataset.theme=light?"light":"dark";
+ if(light){
+  document.documentElement.style.setProperty("--bg","#edf3ff");
+  document.documentElement.style.setProperty("--panel","#ffffff");
+  document.documentElement.style.setProperty("--panel2","#dce9ff");
+  document.documentElement.style.setProperty("--text","#10213d");
+  document.documentElement.style.setProperty("--border","#cad8ed");
+  document.documentElement.style.setProperty("--muted","#536783");
+  document.documentElement.style.setProperty("--blue","#2168d8");
+  document.documentElement.style.setProperty("--cyan","#1265b8");
+  $("prompt").style.color="#10213d";
+ }else{
+  location.reload();
+ }
+}
+
+function startVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+  addMessage("assistant","या Browser मध्ये Voice Input उपलब्ध नाही. Chrome वापरून पाह.");
+  return;
+ }
+ const rec=new SR();
+ rec.lang=prefs.language==="English"?"en-IN":
+          prefs.language==="हिंदी"?"hi-IN":"mr-IN";
+ rec.onstart=()=>status("Listening...","#ffd35c");
+ rec.onresult=e=>{
+  $("prompt").value=e.results[0][0].transcript;
+  ask();
+ };
+ rec.onerror=()=>status("Online","#67e6ad");
+ rec.onend=()=>status("Online");
+ rec.start();
+}
+
+// Buttons
+$("sendBtn").onclick=ask;
+$("prompt").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask();}
+});
+$("micBtn").onclick=startVoice;
+$("newChat").onclick=newChat;
+$("historyBtn").onclick=openHistory;
+$("settingsBtn").onclick=openSettings;
+$("topSettings").onclick=openSettings;
+$("memoryBtn").onclick=openMemory;
+$("backupBtn").onclick=backup;
+$("restoreBtn").onclick=()=>$("restoreFile").click();
+$("themeBtn").onclick=toggleTheme;
+$("aboutBtn").onclick=()=>addMessage("assistant",
+ "मी SNEHIT AI आहे. मी Gemini AI वापरतो. मी AI आहे, माणूस नाही; माझ्या उत्तरांची पडताळणी कर.");
+$("saveSettings").onclick=saveSettings;
+$("closeSettings").onclick=()=>$("settingsDialog").close();
+$("saveMemory").onclick=saveMemory;
+$("closeMemory").onclick=()=>$("memoryDialog").close();
+
+document.querySelectorAll("[data-prompt]").forEach(b=>{
+ b.onclick=()=>setPrompt(b.dataset.prompt);
 });
 
-function startVoice() {
-  const SpeechRecognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+$("menuBtn").onclick=()=>$("overlay").classList.add("show");
+$("closeMenu").onclick=()=>$("overlay").classList.remove("show");
+$("overlay").onclick=e=>{
+ if(e.target===$("overlay"))$("overlay").classList.remove("show");
+};
+$("drawerNew").onclick=()=>{newChat();$("overlay").classList.remove("show");};
+$("drawerHistory").onclick=()=>{openHistory();$("overlay").classList.remove("show");};
+$("drawerMemory").onclick=()=>{openMemory();$("overlay").classList.remove("show");};
+$("drawerSettings").onclick=()=>{openSettings();$("overlay").classList.remove("show");};
 
-  if (!SpeechRecognition) {
-    reply("तुझ्या ब्राउझरमध्ये Voice Recognition उपलब्ध नाही.");
-    return;
-  }
+window.addEventListener("online",()=>status("Online"));
+window.addEventListener("offline",()=>status("Offline","#ff7474"));
 
-  recognition = new SpeechRecognition();
-  recognition.lang = "mr-IN";
-  recognition.continuous = false;
-  recognition.interimResults = false;
+showWelcome();
+renderAll();
+status(navigator.onLine?"Online":"Offline",
+ navigator.onLine?"#67e6ad":"#ff7474");
 
-  recognition.onstart = function() {
-    statusText.textContent = "● LISTENING...";
-    statusText.style.color = "#00d9ff";
-    core.textContent = "●";
-  };
-
-  recognition.onresult = function(event) {
-    const text = event.results[0][0].transcript;
-    processMessage(text);
-  };
-
-  recognition.onerror = function() {
-    statusText.textContent = "● VOICE ERROR";
-  };
-
-  recognition.onend = function() {
-    statusText.textContent = "● SYSTEM ONLINE";
-    statusText.style.color = "#00e5a0";
-    core.textContent = "S";
-  };
-
-  recognition.start();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+ navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
-
-function stopVoice() {
-  if (recognition) {
-    recognition.stop();
-  }
-
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
-
-  statusText.textContent = "● SYSTEM ONLINE";
-  core.textContent = "S";
-}
-
-document.getElementById("systemInfo").textContent =
-  "SNEHIT CORE: READY | MEMORY: " +
-  getMemory().length + " ITEMS";
-
 </script>
 </body>
 </html>
